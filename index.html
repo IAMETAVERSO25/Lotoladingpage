@@ -1,0 +1,345 @@
+<!DOCTYPE html>
+<html lang="pt-BR" class="scroll-smooth">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Lotofácil Inteligente | Análise Estatística e Jogos</title>
+  
+  <!-- Google Fonts: Outfit for a modern, techy feel -->
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Outfit:wght@300;400;500;600;700;800&display=swap" rel="stylesheet">
+  
+  <!-- Tailwind CSS -->
+  <script src="https://cdn.tailwindcss.com"></script>
+  
+  <!-- Tailwind Config -->
+  <script>
+    tailwind.config = {
+      theme: {
+        extend: {
+          fontFamily: {
+            sans: ['Outfit', 'sans-serif'],
+          },
+          colors: {
+            brand: {
+              400: '#34D399',
+              500: '#10B981',
+              600: '#059669',
+            },
+            dark: {
+              900: '#050505',
+              800: '#0A0A0A',
+              700: '#141414',
+              600: '#1A1A1A',
+            }
+          },
+          animation: {
+            'blob': 'blob 7s infinite',
+            'fade-in-up': 'fadeInUp 0.8s ease-out forwards',
+          },
+          keyframes: {
+            blob: {
+              '0%': { transform: 'translate(0px, 0px) scale(1)' },
+              '33%': { transform: 'translate(30px, -50px) scale(1.1)' },
+              '66%': { transform: 'translate(-20px, 20px) scale(0.9)' },
+              '100%': { transform: 'translate(0px, 0px) scale(1)' },
+            },
+            fadeInUp: {
+              '0%': { opacity: '0', transform: 'translateY(20px)' },
+              '100%': { opacity: '1', transform: 'translateY(0)' },
+            }
+          }
+        }
+      }
+    }
+  </script>
+
+  <style>
+    body {
+      background-color: #050505;
+      color: #F8FAFC;
+      overflow-x: hidden;
+    }
+    
+    /* Glassmorphism Utilities */
+    .glass {
+      background: rgba(255, 255, 255, 0.02);
+      backdrop-filter: blur(16px);
+      -webkit-backdrop-filter: blur(16px);
+      border: 1px solid rgba(255, 255, 255, 0.05);
+    }
+    
+    .glass-card {
+      background: linear-gradient(180deg, rgba(26, 26, 26, 0.6) 0%, rgba(10, 10, 10, 0.8) 100%);
+      backdrop-filter: blur(12px);
+      border: 1px solid rgba(255, 255, 255, 0.08);
+      box-shadow: 0 4px 30px rgba(0, 0, 0, 0.5);
+      transition: all 0.3s ease;
+    }
+    
+    .glass-card:hover {
+      transform: translateY(-5px);
+      border-color: rgba(16, 185, 129, 0.3);
+      box-shadow: 0 10px 40px -10px rgba(16, 185, 129, 0.2);
+    }
+
+    /* Gradients */
+    .text-gradient {
+      background: linear-gradient(135deg, #ffffff 0%, #a1a1aa 100%);
+      -webkit-background-clip: text;
+      -webkit-text-fill-color: transparent;
+      background-clip: text;
+    }
+    
+    .bg-gradient-brand {
+      background: linear-gradient(135deg, #10B981 0%, #059669 100%);
+    }
+
+    /* Custom Scrollbar */
+    ::-webkit-scrollbar {
+      width: 8px;
+    }
+    ::-webkit-scrollbar-track {
+      background: #050505; 
+    }
+    ::-webkit-scrollbar-thumb {
+      background: #1A1A1A; 
+      border-radius: 4px;
+    }
+    ::-webkit-scrollbar-thumb:hover {
+      background: #333; 
+    }
+  </style>
+</head>
+
+<body class="antialiased selection:bg-brand-500 selection:text-white relative">
+
+  <!-- Background Ambient Effects -->
+  <div class="fixed inset-0 z-0 pointer-events-none overflow-hidden">
+    <div class="absolute top-[-10%] left-[-10%] w-[40vw] h-[40vw] rounded-full bg-brand-600/10 blur-[120px] mix-blend-screen animate-blob"></div>
+    <div class="absolute bottom-[-10%] right-[-10%] w-[50vw] h-[50vw] rounded-full bg-brand-500/10 blur-[150px] mix-blend-screen animate-blob" style="animation-delay: 2s;"></div>
+  </div>
+
+  <!-- Navbar (Optional but good for SaaS) -->
+  <nav class="fixed top-0 w-full z-50 glass border-b-0 border-white/5 py-4 px-6 md:px-12 flex justify-between items-center transition-all duration-300">
+    <div class="flex items-center gap-2">
+      <div class="w-8 h-8 rounded-lg bg-gradient-brand flex items-center justify-center shadow-[0_0_15px_rgba(16,185,129,0.5)]">
+        <svg class="w-5 h-5 text-white" fill="none" stroke="currentColor" viewBox="0 0 24 24" xmlns="http://www.w3.org/2000/svg"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2.5" d="M13 7h8m0 0v8m0-8l-8 8-4-4-6 6"></path></svg>
+      </div>
+      <span class="text-xl font-bold tracking-tight text-white">Loto<span class="text-brand-400">fácil</span><span class="font-light text-gray-400 opacity-80 text-sm ml-1">PRO</span></span>
+    </div>
+    <a href="#cta" class="hidden md:inline-flex text-sm font-semibold text-white bg-white/5 hover:bg-white/10 border border-white/10 px-5 py-2 rounded-full transition-all">
+      Login
+    </a>
+  </nav>
+
+  <!-- HERO SECTION -->
+  <section class="relative z-10 min-h-screen flex flex-col items-center justify-center text-center px-6 pt-20">
+    <div class="max-w-4xl mx-auto flex flex-col items-center animate-fade-in-up">
+      
+      <!-- Badge -->
+      <div class="mb-8 inline-flex items-center gap-2 px-4 py-2 rounded-full glass border border-brand-500/30 text-brand-400 text-sm font-medium">
+        <span class="relative flex h-2.5 w-2.5">
+          <span class="animate-ping absolute inline-flex h-full w-full rounded-full bg-brand-400 opacity-75"></span>
+          <span class="relative inline-flex rounded-full h-2.5 w-2.5 bg-brand-500"></span>
+        </span>
+        Algoritmo Atualizado 2026
+      </div>
+
+      <h1 class="text-5xl md:text-7xl font-extrabold mb-6 leading-[1.1] tracking-tight text-white">
+        Analise a Lotofácil com <br class="hidden md:block"/>
+        <span class="text-transparent bg-clip-text bg-gradient-to-r from-brand-400 to-emerald-600">dados reais</span> e estratégia
+      </h1>
+      
+      <p class="text-lg md:text-xl text-gray-400 mb-10 max-w-2xl mx-auto font-light leading-relaxed">
+        Descubra padrões ocultos, números quentes e gere jogos inteligentes com base em <strong class="text-gray-200 font-medium">todos os concursos</strong> já realizados.
+      </p>
+
+      <div class="flex flex-col sm:flex-row gap-4 w-full sm:w-auto">
+        <a href="#cta" class="group relative inline-flex items-center justify-center px-8 py-4 text-lg font-bold text-white transition-all duration-300 bg-brand-500 rounded-xl hover:bg-brand-400 hover:scale-105 hover:shadow-[0_0_30px_rgba(16,185,129,0.5)] overflow-hidden">
+          <span class="absolute inset-0 w-full h-full -mt-1 rounded-lg opacity-30 bg-gradient-to-b from-transparent via-transparent to-black"></span>
+          <span class="relative flex items-center gap-2">
+            Começar Agora
+            <svg class="w-5 h-5 transition-transform group-hover:translate-x-1" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M14 5l7 7m0 0l-7 7m7-7H3"></path></svg>
+          </span>
+        </a>
+        <a href="#como-funciona" class="inline-flex items-center justify-center px-8 py-4 text-lg font-semibold text-gray-300 transition-all duration-300 rounded-xl glass hover:bg-white/10 hover:text-white">
+          Ver como funciona
+        </a>
+      </div>
+      
+      <!-- Minimal Social Proof -->
+      <div class="mt-12 flex items-center gap-4 text-sm text-gray-500 font-medium">
+        <div class="flex -space-x-2">
+          <div class="w-8 h-8 rounded-full bg-gray-800 border-2 border-dark-900"></div>
+          <div class="w-8 h-8 rounded-full bg-gray-700 border-2 border-dark-900"></div>
+          <div class="w-8 h-8 rounded-full bg-gray-600 border-2 border-dark-900"></div>
+          <div class="w-8 h-8 rounded-full bg-brand-900 border-2 border-dark-900 flex items-center justify-center text-xs text-brand-400">+2k</div>
+        </div>
+        <p>Usuários ativos otimizando seus jogos</p>
+      </div>
+
+    </div>
+  </section>
+
+  <!-- PROVA DE VALOR -->
+  <section class="relative z-10 py-16 border-y border-white/5 bg-dark-800/50 backdrop-blur-md text-center">
+    <div class="max-w-4xl mx-auto px-6">
+      <h2 class="text-2xl md:text-3xl font-bold mb-4 text-white">Resultados baseados em matemática, não em sorte.</h2>
+      <p class="text-gray-400 text-lg max-w-2xl mx-auto">
+        Nosso sistema processa e analisa <span class="text-brand-400 font-semibold">milhares de concursos da Lotofácil</span> em milissegundos para identificar tendências estatísticas reais e padrões de repetição invisíveis a olho nu.
+      </p>
+    </div>
+  </section>
+
+  <!-- BENEFÍCIOS -->
+  <section class="relative z-10 py-24 px-6">
+    <div class="max-w-6xl mx-auto">
+      <div class="text-center mb-16">
+        <h2 class="text-3xl md:text-4xl font-bold mb-4">Por que usar o sistema?</h2>
+        <p class="text-gray-400">A tecnologia a favor do seu jogo.</p>
+      </div>
+
+      <div class="grid md:grid-cols-3 gap-6 lg:gap-8">
+        
+        <!-- Card 1 -->
+        <div class="glass-card p-8 rounded-2xl relative overflow-hidden group">
+          <div class="absolute top-0 right-0 w-32 h-32 bg-brand-500/10 rounded-full blur-3xl -mr-10 -mt-10 transition-transform group-hover:scale-150"></div>
+          <div class="w-14 h-14 rounded-xl bg-dark-700 border border-white/10 flex items-center justify-center mb-6 shadow-lg text-brand-400">
+            <svg class="w-7 h-7" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="1.5" d="M9 19v-6a2 2 0 00-2-2H5a2 2 0 00-2 2v6a2 2 0 002 2h2a2 2 0 002-2zm0 0V9a2 2 0 012-2h2a2 2 0 012 2v10m-6 0a2 2 0 002 2h2a2 2 0 002-2m0 0V5a2 2 0 012-2h2a2 2 0 012 2v14a2 2 0 01-2 2h-2a2 2 0 01-2-2z"></path></svg>
+          </div>
+          <h3 class="text-xl font-bold mb-3 text-white">Análise Completa</h3>
+          <p class="text-gray-400 leading-relaxed font-light">
+            Tenha acesso instantâneo a frequência térmica, padrões de linhas/colunas, números pares/ímpares e estatísticas avançadas.
+          </p>
+        </div>
+
+        <!-- Card 2 -->
+        <div class="glass-card p-8 rounded-2xl relative overflow-hidden group">
+          <div class="absolute top-0 right-0 w-32 h-32 bg-brand-500/10 rounded-full blur-3xl -mr-10 -mt-10 transition-transform group-hover:scale-150"></div>
+          <div class="w-14 h-14 rounded-xl bg-brand-500/20 border border-brand-500/30 flex items-center justify-center mb-6 shadow-lg text-brand-400">
+            <svg class="w-7 h-7" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="1.5" d="M19.428 15.428a2 2 0 00-1.022-.547l-2.387-.477a6 6 0 00-3.86.517l-.318.158a6 6 0 01-3.86.517L6.05 15.21a2 2 0 00-1.806.547M8 4h8l-1 1v5.172a2 2 0 00.586 1.414l5 5c1.26 1.26.367 3.414-1.415 3.414H4.828c-1.782 0-2.674-2.154-1.414-3.414l5-5A2 2 0 009 10.172V5L8 4z"></path></svg>
+          </div>
+          <h3 class="text-xl font-bold mb-3 text-white">Jogos Inteligentes</h3>
+          <p class="text-gray-400 leading-relaxed font-light">
+            Nosso algoritmo gera combinações altamente estratégicas, filtrando jogos improváveis com base no histórico real.
+          </p>
+        </div>
+
+        <!-- Card 3 -->
+        <div class="glass-card p-8 rounded-2xl relative overflow-hidden group">
+          <div class="absolute top-0 right-0 w-32 h-32 bg-brand-500/10 rounded-full blur-3xl -mr-10 -mt-10 transition-transform group-hover:scale-150"></div>
+          <div class="w-14 h-14 rounded-xl bg-dark-700 border border-white/10 flex items-center justify-center mb-6 shadow-lg text-brand-400">
+            <svg class="w-7 h-7" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="1.5" d="M4 4v5h.582m15.356 2A8.001 8.001 0 004.582 9m0 0H9m11 11v-5h-.581m0 0a8.003 8.003 0 01-15.357-2m15.357 2H15"></path></svg>
+          </div>
+          <h3 class="text-xl font-bold mb-3 text-white">Atualização Automática</h3>
+          <p class="text-gray-400 leading-relaxed font-light">
+            Sincronização em tempo real. O sistema é atualizado automaticamente horas após o sorteio de cada novo concurso.
+          </p>
+        </div>
+
+      </div>
+    </div>
+  </section>
+
+  <!-- COMO FUNCIONA -->
+  <section id="como-funciona" class="relative z-10 py-24 bg-dark-800/30 border-y border-white/5 text-center px-6">
+    <div class="max-w-5xl mx-auto">
+      <h2 class="text-3xl md:text-5xl font-bold mb-16 text-white tracking-tight">Como funciona o motor</h2>
+
+      <div class="grid md:grid-cols-3 gap-12 md:gap-8 relative">
+        
+        <!-- Linha conectora desktop -->
+        <div class="hidden md:block absolute top-[28%] left-[15%] right-[15%] h-[1px] bg-gradient-to-r from-transparent via-brand-500/30 to-transparent"></div>
+
+        <!-- Step 1 -->
+        <div class="relative flex flex-col items-center">
+          <div class="w-16 h-16 rounded-full glass border border-brand-500/50 flex items-center justify-center text-2xl font-bold text-white shadow-[0_0_20px_rgba(16,185,129,0.3)] mb-6 relative z-10 bg-dark-900">
+            1
+          </div>
+          <h4 class="text-xl font-bold text-white mb-2">Coleta de Dados</h4>
+          <p class="text-gray-400 font-light">Analisamos todos os concursos já realizados pela Caixa.</p>
+        </div>
+
+        <!-- Step 2 -->
+        <div class="relative flex flex-col items-center">
+          <div class="w-16 h-16 rounded-full glass border border-brand-500/50 flex items-center justify-center text-2xl font-bold text-white shadow-[0_0_20px_rgba(16,185,129,0.3)] mb-6 relative z-10 bg-dark-900">
+            <div class="absolute inset-0 rounded-full bg-brand-500/20 animate-ping opacity-20"></div>
+            2
+          </div>
+          <h4 class="text-xl font-bold text-white mb-2">Identificação de Padrões</h4>
+          <p class="text-gray-400 font-light">O algoritmo cruza dados procurando anomalias e repetições reais.</p>
+        </div>
+
+        <!-- Step 3 -->
+        <div class="relative flex flex-col items-center">
+          <div class="w-16 h-16 rounded-full border border-brand-500 flex items-center justify-center text-2xl font-bold text-white shadow-[0_0_30px_rgba(16,185,129,0.5)] bg-gradient-brand mb-6 relative z-10">
+            3
+          </div>
+          <h4 class="text-xl font-bold text-white mb-2">Jogos Estratégicos</h4>
+          <p class="text-gray-400 font-light">Geração de apostas otimizadas com maior probabilidade matemática.</p>
+        </div>
+
+      </div>
+    </div>
+  </section>
+
+  <!-- CTA FINAL -->
+  <section id="cta" class="relative z-10 py-32 px-6 overflow-hidden">
+    <!-- CTA Background Glow -->
+    <div class="absolute top-1/2 left-1/2 -translate-x-1/2 -translate-y-1/2 w-full max-w-4xl h-[400px] bg-brand-500/10 blur-[100px] rounded-full pointer-events-none"></div>
+    
+    <div class="max-w-4xl mx-auto text-center relative z-10 glass-card p-12 md:p-20 rounded-[2.5rem] border border-white/10">
+      <h2 class="text-4xl md:text-5xl font-extrabold mb-6 text-white">
+        Pare de jogar com a sorte.<br/>
+        <span class="text-brand-400">Jogue com estratégia.</span>
+      </h2>
+      
+      <p class="text-xl text-gray-400 mb-10 max-w-2xl mx-auto font-light">
+        Tenha acesso à plataforma de análises profissionais mais completa do mercado em poucos segundos.
+      </p>
+
+      <a href="#" class="inline-flex items-center justify-center px-10 py-5 text-xl font-bold text-white transition-all duration-300 bg-brand-500 rounded-2xl hover:bg-brand-400 hover:scale-[1.02] hover:shadow-[0_0_40px_rgba(16,185,129,0.6)] group">
+        Acessar Plataforma Agora
+        <svg class="w-6 h-6 ml-2 transition-transform group-hover:translate-x-1" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M17 8l4 4m0 0l-4 4m4-4H3"></path></svg>
+      </a>
+      
+      <p class="mt-6 text-sm text-gray-500 flex items-center justify-center gap-2">
+        <svg class="w-4 h-4 text-green-500" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M12 15v2m-6 4h12a2 2 0 002-2v-6a2 2 0 00-2-2H6a2 2 0 00-2 2v6a2 2 0 002 2zm10-10V7a4 4 0 00-8 0v4h8z"></path></svg>
+        Pagamento seguro e acesso instantâneo
+      </p>
+    </div>
+  </section>
+
+  <!-- FOOTER & AVISO LEGAL -->
+  <footer class="relative z-10 border-t border-white/5 bg-dark-900 pt-16 pb-8 px-6 text-center">
+    <div class="max-w-4xl mx-auto flex flex-col items-center">
+      
+      <div class="flex items-center gap-2 mb-8 opacity-50 hover:opacity-100 transition-opacity">
+        <div class="w-6 h-6 rounded bg-brand-500 flex items-center justify-center">
+          <svg class="w-4 h-4 text-white" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2.5" d="M13 7h8m0 0v8m0-8l-8 8-4-4-6 6"></path></svg>
+        </div>
+        <span class="text-lg font-bold tracking-tight text-white">Lotofácil PRO</span>
+      </div>
+
+      <p class="text-gray-500 text-xs md:text-sm leading-relaxed max-w-2xl mx-auto p-4 rounded-xl bg-white/5 border border-white/5">
+        <strong>Aviso Legal:</strong> Este sistema utiliza análise matemática e estatística de dados públicos. 
+        <span class="text-gray-400">Não há qualquer garantia de ganhos</span>, pois a loteria é um jogo de natureza aleatória. 
+        O uso da plataforma destina-se apenas a auxiliar na formulação de estratégias e não promove jogos de azar irresponsáveis.
+      </p>
+      
+      <div class="mt-8 text-gray-600 text-xs flex gap-4">
+        <a href="#" class="hover:text-white transition-colors">Termos de Uso</a>
+        <span>&bull;</span>
+        <a href="#" class="hover:text-white transition-colors">Política de Privacidade</a>
+      </div>
+      
+      <p class="mt-4 text-gray-700 text-xs">
+        &copy; 2026 Lotofácil Inteligente. Todos os direitos reservados.
+      </p>
+    </div>
+  </footer>
+
+</body>
+</html>
